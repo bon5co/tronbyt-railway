@@ -9,7 +9,9 @@
 # instance that already has an owner.
 set -eu
 
-: "${TRONBYT_ADMIN_USERNAME:=}"
+# The username defaults to "admin" so the template can ship without a literal variable (a literal
+# variable publishes as a required blank); set TRONBYT_ADMIN_USERNAME to use another name.
+: "${TRONBYT_ADMIN_USERNAME:=admin}"
 : "${TRONBYT_ADMIN_SECRET:=}"
 SEED_PORT="${TRONBYT_SEED_PORT:-8099}"
 
@@ -56,5 +58,8 @@ wait "$SEED_PID" 2>/dev/null || true
 /app/tronbyt-server reset-password "$TRONBYT_ADMIN_USERNAME" "$TRONBYT_ADMIN_SECRET" \
   || echo "[entrypoint] credential re-apply skipped (user not present)"
 
-echo "[entrypoint] starting server on ${TRONBYT_PORT:-8000}"
+# Serve on the port Railway injects as PORT: the HTTP healthcheck dials that port, not the domain's
+# target port. TRONBYT_PORT (baked as 8000) only applies when PORT is not set.
+export TRONBYT_PORT="${PORT:-${TRONBYT_PORT:-8000}}"
+echo "[entrypoint] starting server on ${TRONBYT_PORT}"
 exec /app/tronbyt-server

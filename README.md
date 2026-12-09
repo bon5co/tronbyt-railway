@@ -31,7 +31,7 @@ deleting the volume.
 
 | name | required | meaning |
 |---|---|---|
-| `TRONBYT_ADMIN_USERNAME` | yes | account created on first boot; the image refuses to start without it |
+| `TRONBYT_ADMIN_USERNAME` | no | account created on first boot; defaults to `admin` |
 | `TRONBYT_ADMIN_SECRET` | yes | that account's credential, re-applied every boot |
 | `TRONBYT_ADMIN_EMAIL` | no | defaults to `admin@example.com` |
 | `TRONBYT_SEED_PORT` | no | loopback port used during seeding, default `8099` |
