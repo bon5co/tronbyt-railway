@@ -41,4 +41,4 @@ Everything else is upstream's, unchanged — see [tronbyt/server](https://github
 
 ## Image
 
-`ghcr.io/bon5co/tronbyt-railway:2.3.4`, built from upstream `ghcr.io/tronbyt/server:2.3.4`.
+`ghcr.io/bon5co/tronbyt-railway:2`, built from upstream `ghcr.io/tronbyt/server:2` (the rolling 2 line) and rebuilt weekly, so it follows the newest Tronbyt Server 2.x.y.

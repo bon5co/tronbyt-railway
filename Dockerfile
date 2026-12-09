@@ -7,7 +7,8 @@
 # public URL first owns the instance. Alpine is added purely for a shell and curl so the
 # entrypoint can claim the instance for the deployer; the upstream binary is copied in
 # unmodified and still does all the work.
-FROM ghcr.io/tronbyt/server:2.3.4 AS upstream
+# upstream: tronbyt/server
+FROM ghcr.io/tronbyt/server:2 AS upstream
 
 FROM alpine:3.22
 
